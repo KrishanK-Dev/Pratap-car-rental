@@ -2,118 +2,280 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Admin Dashboard | Car Rental</title>
-  <link rel="stylesheet" href="css/admin-mixed.css"/>
-  <!-- Chart.js -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fleet Overview | Pratap Car Rental Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/admin/css/admin-theme.css" />
 </head>
 <body>
-  <div class="app">
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-      <div class="brand">
-        <span class="logo">🚗</span>
-        <span>Car Rental Admin</span>
-      </div>
+  <div class="admin-viewport" id="adminViewport">
+    <header id="adminTopnav"></header>
 
-      <nav class="menu">
-        <a class="item active" href="/admin/index.html">Dashboard</a>
-        <a class="item" href="/admin/cars.html">Cars</a>
-        <a class="item" href="/admin/bookings.html">Bookings</a>
-        <a class="item" href="/admin/users.html">Users</a>
-        <div class="hr"></div>
-        <button class="logout" id="logoutBtn">Logout</button>
-      </nav>
-    </aside>
+    <div class="admin-body">
+      <aside id="adminSidebar"></aside>
 
-    <!-- MAIN -->
-    <main class="main">
-      <header class="topbar">
-        <h1>Dashboard Overview</h1>
-        <div class="search">
-          <input id="searchBox" placeholder="Search (e.g., booking id, user)"/>
-        </div>
-      </header>
-
-      <!-- KPI CARDS -->
-      <section class="kpis">
-        <div class="kpi">
-          <div class="kpi-title">Total Cars</div>
-          <div class="kpi-value" id="kpiCars">—</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-title">Total Bookings</div>
-          <div class="kpi-value" id="kpiBookings">—</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-title">Active Bookings</div>
-          <div class="kpi-value" id="kpiActive">—</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-title">Registered Users</div>
-          <div class="kpi-value" id="kpiUsers">—</div>
-        </div>
-      </section>
-
-      <!-- CHARTS -->
-      <section class="grid">
-        <div class="card">
-          <div class="card-head">
-            <h3>Performance Overview</h3>
+      <main class="admin-workspace">
+        <!-- Workspace Header & Range Filter -->
+        <div class="workspace-header">
+          <div>
+            <h1>Fleet Command Overview</h1>
+            <p class="workspace-sub">Live MongoDB telemetry for vehicle utilization, booking status, and realized revenue.</p>
           </div>
-          <canvas id="bookingsChart" height="140"></canvas>
-        </div>
-
-        <div class="card">
-          <div class="card-head">
-            <h3>Fleet Availability</h3>
-          </div>
-          <canvas id="fleetChart" height="140"></canvas>
-        </div>
-      </section>
-
-      <!-- TABLES -->
-      <section class="grid">
-        <div class="card">
-          <div class="card-head">
-            <h3>Recent Bookings</h3>
-            <a class="link" href="/admin/bookings.html">View all</a>
-          </div>
-          <div class="table-wrap">
-            <table class="table">
-              <thead>
-                <tr>
-                  <th>Booking ID</th>
-                  <th>Customer</th>
-                  <th>Car</th>
-                  <th>Range</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody id="recentBookings">
-                <tr><td colspan="5" class="muted">Loading…</td></tr>
-              </tbody>
-            </table>
+          <div class="toolbar-actions">
+            <div class="pill-group" id="rangeFilterGroup" role="group" aria-label="Analytics time range">
+              <button type="button" class="filter-pill active" data-range="all">All Time</button>
+              <button type="button" class="filter-pill" data-range="12m">12 Months</button>
+              <button type="button" class="filter-pill" data-range="90d">90 Days</button>
+              <button type="button" class="filter-pill" data-range="30d">30 Days</button>
+            </div>
+            <button type="button" class="btn btn-cyan" id="exportCsvBtn">Export CSV</button>
           </div>
         </div>
 
-        <div class="card">
-          <div class="card-head">
-            <h3>User Activity Log</h3>
-          </div>
-          <ul class="list" id="activityLog">
-            <li class="muted">Loading…</li>
-          </ul>
-        </div>
-      </section>
+        <!-- 4 KPI Cards with Animated Circular Progress Rings -->
+        <section class="kpi-row" aria-label="Key fleet statistics">
+          <article class="glass-card kpi-ring-card">
+            <div class="kpi-info">
+              <div class="kpi-eyebrow">Total Vehicles</div>
+              <div class="kpi-num" id="kpiTotalCars">—</div>
+              <div class="kpi-meta" id="kpiTotalCarsMeta">Fleet utilization today</div>
+            </div>
+            <div class="ring-wrap">
+              <svg class="ring-svg" viewBox="0 0 72 72" aria-hidden="true">
+                <defs>
+                  <linearGradient id="gradPinkPurple1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#F50057" />
+                    <stop offset="100%" stop-color="#A100FF" />
+                  </linearGradient>
+                </defs>
+                <circle class="ring-track" cx="36" cy="36" r="30" />
+                <circle class="ring-progress" id="ringTotalCars" cx="36" cy="36" r="30" stroke="url(#gradPinkPurple1)" />
+              </svg>
+              <span class="ring-label" id="ringTotalCarsLabel">0%</span>
+            </div>
+          </article>
 
-      <footer class="footer">
-        <span>© <span id="yy"></span> Car Rental Admin</span>
-      </footer>
-    </main>
+          <article class="glass-card kpi-ring-card">
+            <div class="kpi-info">
+              <div class="kpi-eyebrow">Available Vehicles</div>
+              <div class="kpi-num" id="kpiAvailableCars">—</div>
+              <div class="kpi-meta" id="kpiAvailMeta">Ready for reservation</div>
+            </div>
+            <div class="ring-wrap">
+              <svg class="ring-svg" viewBox="0 0 72 72" aria-hidden="true">
+                <defs>
+                  <linearGradient id="gradCyanBlue1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#00D9EF" />
+                    <stop offset="100%" stop-color="#287BFF" />
+                  </linearGradient>
+                </defs>
+                <circle class="ring-track" cx="36" cy="36" r="30" />
+                <circle class="ring-progress" id="ringAvailCars" cx="36" cy="36" r="30" stroke="url(#gradCyanBlue1)" />
+              </svg>
+              <span class="ring-label" id="ringAvailCarsLabel">0%</span>
+            </div>
+          </article>
+
+          <article class="glass-card kpi-ring-card">
+            <div class="kpi-info">
+              <div class="kpi-eyebrow">Active Bookings</div>
+              <div class="kpi-num" id="kpiActiveBookings">—</div>
+              <div class="kpi-meta" id="kpiBookingBreakdown">Confirmed vs total</div>
+            </div>
+            <div class="ring-wrap">
+              <svg class="ring-svg" viewBox="0 0 72 72" aria-hidden="true">
+                <circle class="ring-track" cx="36" cy="36" r="30" />
+                <circle class="ring-progress" id="ringActiveBookings" cx="36" cy="36" r="30" stroke="url(#gradPinkPurple1)" />
+              </svg>
+              <span class="ring-label" id="ringActiveBookingsLabel">0%</span>
+            </div>
+          </article>
+
+          <article class="glass-card kpi-ring-card">
+            <div class="kpi-info">
+              <div class="kpi-eyebrow">Monthly Revenue</div>
+              <div class="kpi-num" id="kpiMonthlyRevenue">—</div>
+              <div class="kpi-meta" id="kpiMonthlyComp">Realized confirmed trips</div>
+            </div>
+            <div class="ring-wrap">
+              <svg class="ring-svg" viewBox="0 0 72 72" aria-hidden="true">
+                <circle class="ring-track" cx="36" cy="36" r="30" />
+                <circle class="ring-progress" id="ringMonthlyRev" cx="36" cy="36" r="30" stroke="url(#gradCyanBlue1)" />
+              </svg>
+              <span class="ring-label" id="ringMonthlyRevLabel">—</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Primary Charts Section -->
+        <section class="analytics-grid" id="analyticsSection">
+          <article class="glass-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Revenue &amp; Confirmed Trips</h2>
+                <div class="card-subtitle" id="revChartSubtitle">Confirmed &amp; completed bookings only (Pending/Cancelled excluded)</div>
+              </div>
+              <span class="badge badge-cyan" id="revRangeBadge">All Time</span>
+            </div>
+            <div class="chart-canvas-wrap" id="revenueChartContainer">
+              <canvas id="revenueLineChart"></canvas>
+            </div>
+          </article>
+
+          <article class="glass-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Booking Status Breakdown</h2>
+                <div class="card-subtitle">Confirmed, pending, and cancelled volume</div>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap" id="bookingChartContainer">
+              <canvas id="bookingBarChart"></canvas>
+            </div>
+          </article>
+        </section>
+
+        <!-- Middle Row: Fleet Distribution Donut, Gradient Revenue Progress Cards, Automotive Spotlight -->
+        <section class="middle-grid">
+          <article class="glass-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Fleet Distribution</h2>
+                <div class="card-subtitle">Available, currently booked, and unavailable</div>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap donut" id="fleetDonutContainer">
+              <canvas id="fleetDonutChart"></canvas>
+            </div>
+          </article>
+
+          <article class="glass-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Realized Revenue Pulse</h2>
+                <div class="card-subtitle">Confirmed &amp; completed settlement totals</div>
+              </div>
+            </div>
+
+            <div class="progress-stack">
+              <div class="progress-card">
+                <div class="progress-top">
+                  <span style="font-size:13px; color:var(--text-muted);">Current Month Revenue</span>
+                  <strong id="progMonthlyVal" style="font-family:var(--font-display); font-size:18px;">—</strong>
+                </div>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill fill-pink-purple" id="progMonthlyBar"></div>
+                </div>
+                <div id="progMonthlyNote" style="font-size:12px; color:var(--text-muted);">Loading comparison...</div>
+              </div>
+
+              <div class="progress-card">
+                <div class="progress-top">
+                  <span style="font-size:13px; color:var(--text-muted);">Last 7 Days Revenue</span>
+                  <strong id="progWeeklyVal" style="font-family:var(--font-display); font-size:18px;">—</strong>
+                </div>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill fill-cyan-blue" id="progWeeklyBar"></div>
+                </div>
+                <div id="progWeeklyNote" style="font-size:12px; color:var(--text-muted);">Loading comparison...</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card hero-vehicle-card">
+            <div>
+              <div class="card-head" style="margin-bottom:12px;">
+                <div>
+                  <h2 class="card-title">Fleet Spotlight</h2>
+                  <div class="card-subtitle" id="spotlightSub">Active lineup highlight</div>
+                </div>
+                <a href="/admin/cars#add-vehicle" class="btn btn-neon btn-sm">+ Add Car</a>
+              </div>
+              <div class="hero-vehicle-media">
+                <img id="heroSpotImg" src="/images/car-1.jpg" alt="Spotlight fleet vehicle" />
+                <div class="hero-vehicle-overlay"></div>
+                <div class="hero-vehicle-caption">
+                  <div>
+                    <div id="heroSpotBrand" style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--cyan);">Fleet</div>
+                    <strong id="heroSpotName" style="font-family:var(--font-display); font-size:15px;">Loading...</strong>
+                  </div>
+                  <span class="badge badge-ok" id="heroSpotPrice">—</span>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:12.5px; color:var(--text-muted);">
+              <span id="pendingPipelineNote">Pending requests: —</span>
+              <a href="/admin/bookings" style="color:var(--cyan); font-weight:600;">Review Queue &rarr;</a>
+            </div>
+          </article>
+        </section>
+
+        <!-- Bottom Operations & Reports Row -->
+        <section class="bottom-grid" id="reportsSection">
+          <article class="glass-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Top-Performing Vehicles</h2>
+                <div class="card-subtitle">Ranked by realized revenue &amp; booking count</div>
+              </div>
+            </div>
+            <ul class="vehicle-list" id="topVehiclesList">
+              <li class="empty-block">Loading top vehicles...</li>
+            </ul>
+          </article>
+
+          <article class="glass-card">
+            <div class="card-head">
+              <div class="pill-group" id="bookingsPanelTabs">
+                <button type="button" class="filter-pill active" data-panel="recent">Recent Bookings</button>
+                <button type="button" class="filter-pill" data-panel="upcoming">Upcoming Trips</button>
+              </div>
+              <a href="/admin/bookings" style="color:var(--cyan); font-size:12.5px; font-weight:600;">Manage All &rarr;</a>
+            </div>
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Ref</th>
+                    <th>Customer</th>
+                    <th>Vehicle</th>
+                    <th>Dates</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboardBookingsBody">
+                  <tr><td colspan="5" style="text-align:center; padding:24px; color:var(--text-muted);">Loading...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="glass-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Customer Activity</h2>
+                <div class="card-subtitle">Recent registrations &amp; sync</div>
+              </div>
+              <a href="/admin/users" style="color:var(--cyan); font-size:12.5px; font-weight:600;">Users &rarr;</a>
+            </div>
+            <ul class="feed-list" id="activityFeedList">
+              <li class="feed-item">Loading activity...</li>
+            </ul>
+          </article>
+        </section>
+
+        <footer style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--text-dim); padding-top:4px;">
+          <span>&copy; <span id="yy"></span> Pratap Car Rental Fleet Operations</span>
+          <span>Real-time MongoDB Aggregation · Verified Status Accounting</span>
+        </footer>
+      </main>
+    </div>
   </div>
 
-  <script src="js/dashboard-mixed.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1"></script>
+  <script src="/admin/js/admin-core.js"></script>
+  <script src="/admin/js/dashboard-mixed.js"></script>
 </body>
 </html>

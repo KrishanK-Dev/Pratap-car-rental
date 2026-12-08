@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings | Pratap Car Rental Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/admin/css/admin-theme.css" />
+</head>
+<body>
+  <div class="admin-viewport" id="adminViewport">
+    <header id="adminTopnav"></header>
+
+    <div class="admin-body">
+      <aside id="adminSidebar"></aside>
+
+      <main class="admin-workspace">
+        <div class="workspace-header">
+          <div>
+            <h1>System &amp; Admin Settings</h1>
+            <p class="workspace-sub">Verified administrator profile, live API/MongoDB health diagnostics, and password management.</p>
+          </div>
+        </div>
+
+        <section class="analytics-grid">
+          <article class="glass-card">
+            <div class="card-head">
+              <h2 class="card-title">Administrator Account</h2>
+            </div>
+            <div id="adminProfileInfo" style="margin-bottom:20px; color:var(--text-muted);">Loading profile...</div>
+            <div id="adminResetTriggerStatus"></div>
+            <button type="button" class="btn btn-neon" id="sendAdminResetBtn">Send Password Reset Email</button>
+          </article>
+
+          <article class="glass-card">
+            <div class="card-head">
+              <h2 class="card-title">Live Infrastructure Health</h2>
+            </div>
+            <div id="systemHealthInfo" style="margin-bottom:18px; color:var(--text-muted);">Checking health endpoint...</div>
+            <div style="font-size:13px; color:var(--text-muted); border-top:1px solid var(--border-glass); padding-top:14px;">
+              <strong>Revenue Accounting Policy:</strong> Only <code>Confirmed</code> and <code>Completed</code> bookings contribute to realized revenue metrics.
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/admin/js/admin-core.js"></script>
+  <script src="/admin/js/settings.js"></script>
+</body>
+</html>

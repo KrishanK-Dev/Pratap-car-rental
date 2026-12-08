@@ -1,157 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Users | Admin Panel</title>
-
-  <style>
-    body {
-      margin: 0;
-      font-family: "Segoe UI", sans-serif;
-      background: #0f1115;
-      color: #fff;
-      display: flex;
-    }
-
-    /* Sidebar */
-    .sidebar {
-      width: 240px;
-      background: #13161c;
-      height: 100vh;
-      padding: 25px 20px;
-      box-shadow: 2px 0 10px rgba(0,0,0,0.3);
-      position: fixed;
-      top: 0;
-      left: 0;
-    }
-
-    .sidebar .logo {
-      font-size: 20px;
-      font-weight: 600;
-      margin-bottom: 40px;
-      text-align: center;
-    }
-
-    .sidebar nav a {
-      display: block;
-      padding: 12px 15px;
-      color: #bfc5d0;
-      margin-bottom: 8px;
-      border-radius: 8px;
-      text-decoration: none;
-      transition: 0.25s;
-    }
-
-    .sidebar nav a:hover,
-    .sidebar nav a.active {
-      background: #1f242e;
-      color: #4ad0ff;
-    }
-
-    /* Main */
-    .main {
-      margin-left: 260px;
-      padding: 30px;
-      width: calc(100% - 260px);
-    }
-
-    .main-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 25px;
-    }
-
-    .card {
-      background: rgba(255,255,255,0.04);
-      padding: 20px;
-      border-radius: 14px;
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,0.06);
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 15px;
-    }
-
-    .search {
-      padding: 10px 12px;
-      width: 230px;
-      border-radius: 8px;
-      background: #1a1f27;
-      border: 1px solid #2d333d;
-      color: #ddd;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-    }
-
-    th, td {
-      padding: 14px;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-
-    th {
-      background: rgba(255,255,255,0.05);
-    }
-
-    .btn.logout {
-      padding: 8px 14px;
-      background: #ff4d4d;
-      color: #fff;
-      border-radius: 7px;
-      border: none;
-      cursor: pointer;
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customers | Pratap Car Rental Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/admin/css/admin-theme.css" />
 </head>
-
 <body>
+  <div class="admin-viewport" id="adminViewport">
+    <header id="adminTopnav"></header>
 
-  <aside class="sidebar">
-    <div class="logo">🚗 Car Rental Admin</div>
-    <nav>
-      <a href="index.html">Dashboard</a>
-      <a href="cars.html">Cars</a>
-      <a href="bookings.html">Bookings</a>
-      <a class="active" href="users.html">Users</a>
-    </nav>
-  </aside>
+    <div class="admin-body">
+      <aside id="adminSidebar"></aside>
 
-  <main class="main">
-    <header class="main-header">
-      <h2>Users</h2>
-      <button class="btn logout" onclick="logout()">Logout</button>
-    </header>
+      <main class="admin-workspace">
+        <div class="workspace-header">
+          <div>
+            <h1>Customers &amp; Accounts</h1>
+            <p class="workspace-sub">Registered customer and administrator accounts stored in MongoDB.</p>
+          </div>
+        </div>
 
-    <section class="card">
-      <div class="card-header">
-        <h3>Registered Users</h3>
-        <input type="text" id="userSearch" class="search" placeholder="Search users...">
-      </div>
+        <section class="glass-card">
+          <div class="card-head">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <h2 class="card-title">Registered Accounts</h2>
+              <span class="badge badge-cyan" id="userCountBadge">0 accounts</span>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <input type="search" id="userSearch" class="input" placeholder="Search name or email..." style="width:220px;" />
+              <select id="userRoleFilter" class="select" style="width:auto;">
+                <option value="all">All Roles</option>
+                <option value="user">Customers</option>
+                <option value="admin">Admins</option>
+              </select>
+            </div>
+          </div>
 
-      <table>
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Registered</th>
-          </tr>
-        </thead>
-        <tbody id="userTableBody">
-          <tr><td colspan="3">Loading...</td></tr>
-        </tbody>
-      </table>
-    </section>
-  </main>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Joined</th>
+                </tr>
+              </thead>
+              <tbody id="userTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
 
-  <script src="js/admin-api.js"></script>
-  <script src="js/users.js"></script>
+  <script src="/admin/js/admin-core.js"></script>
+  <script src="/admin/js/users.js"></script>
 </body>
 </html>

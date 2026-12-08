@@ -37,7 +37,8 @@ exports.forgotPassword = async (req, res) => {
     admin.resetPasswordExpire = Date.now() + 60 * 60 * 1000; // 1 hour
     await admin.save();
 
-    const resetUrl = `${process.env.CLIENT_URL || "http://localhost:3000"}/admin/reset-password.html?token=${resetToken}&id=${admin._id}`;
+    const baseUrl = process.env.CLIENT_URL || `${req.protocol}://${req.get("host")}`;
+    const resetUrl = `${baseUrl}/admin/reset-password.html?token=${resetToken}&id=${admin._id}`;
 
     // send email
     const transporter = createTransport();

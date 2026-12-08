@@ -1,706 +1,243 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <title>Pratap Car Rental</title>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-
-  <link href="https://fonts.googleapis.com/css?family=Poppins:200,300,400,500,600,700,800&display=swap"
-    rel="stylesheet">
-
-  <link rel="stylesheet" href="css/open-iconic-bootstrap.min.css">
-  <link rel="stylesheet" href="css/animate.css">
-
-  <link rel="stylesheet" href="css/owl.carousel.min.css">
-  <link rel="stylesheet" href="css/owl.theme.default.min.css">
-  <link rel="stylesheet" href="css/magnific-popup.css">
-
-  <link rel="stylesheet" href="css/aos.css">
-
-  <link rel="stylesheet" href="css/ionicons.min.css">
-
-  <link rel="stylesheet" href="css/bootstrap-datepicker.css">
-  <link rel="stylesheet" href="css/jquery.timepicker.css">
-
-
-  <link rel="stylesheet" href="css/flaticon.css">
-  <link rel="stylesheet" href="css/icomoon.css">
-  <link rel="stylesheet" href="css/style.css">
-
-  <style>
-    /* --- Proper car image display --- */
-
-    .img-wrapper {
-      width: 100%;
-      height: 230px;
-      overflow: hidden;
-      border-radius: 12px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background-color: rgba(255, 255, 255, 0.95);
-    }
-
-    .car-image {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      /* perfectly crop but not stretch */
-      object-position: center;
-      /* center focus */
-      transition: transform 0.4s ease;
-      background-color: rgba(255, 255, 255, 0.95);
-
-    }
-
-    .car-image:hover {
-      transform: scale(1.05);
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pratap Car Rental | Luxury &amp; Executive Vehicle Rentals</title>
+  <meta name="description" content="Drive Your Journey. Experience the Difference. Reserve well-maintained sedans, SUVs, and sports cars with transparent daily pricing and real-time availability." />
+  <meta property="og:title" content="Pratap Car Rental | Drive Your Journey" />
+  <meta property="og:description" content="Premium self-drive and chauffeur car rentals with real-time availability checks and transparent pricing." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="/images/bg_1.jpg" />
+  <link rel="stylesheet" href="/css/theme.css" />
 </head>
-
 <body>
+  <header id="siteHeader"></header>
 
-  <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
-    <div class="container">
-      <a class="navbar-brand" href="index.html"><span style="color: #ff6600;">PRATAP</span><span
-          style="color: white;">CAR</span><span style="color: #ff6600;">RENTAL</span></a>
-      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav"
-        aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="oi oi-menu"></span> Menu
-      </button>
-
-      <div class="collapse navbar-collapse" id="ftco-nav">
-        <ul class="navbar-nav ml-auto" id="navbarLinks">
-          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
-          <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
-          <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
-          <li class="nav-item"><a href="pricing.html" class="nav-link">Pricing</a></li>
-          <li class="nav-item"><a href="car.html" class="nav-link">Cars</a></li>
-          <!-- <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li> -->
-          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
-
-          <!-- 👇 Auth Links -->
-          <li class="nav-item auth-link"><a href="login.html" class="nav-link">Login</a></li>
-          <li class="nav-item auth-link"><a href="signup.html" class="nav-link">Signup</a></li>
-          <li class="nav-item logout-link d-none"><a href="#" class="nav-link" id="logoutBtn">Logout</a></li>
-        </ul>
-
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <img src="/images/bg_1.jpg" alt="Executive car on open highway" class="hero-bg" />
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <span class="hero-badge">Verified Fleet · Transparent Daily Rates</span>
+        <h1>Drive Your Journey. Experience the Difference.</h1>
+        <p>Reserve executive sedans, luxury SUVs, and grand tourers with real-time date availability, clear daily pricing, and zero upfront booking fees.</p>
+        <div class="hero-actions">
+          <a href="/car.html" class="btn btn-gold btn-lg">Explore Our Cars</a>
+          <a href="#bookingSearch" class="btn btn-outline-light btn-lg">Book Your Ride</a>
+        </div>
       </div>
-    </div>
-  </nav>
-  <!-- END nav -->
+    </section>
 
-  <div class="hero-wrap ftco-degree-bg" style="background-image: url('images/bg_1.jpg');"
-    data-stellar-background-ratio="0.5">
-    <div class="overlay"></div>
-    <div class="container">
-      <div class="row no-gutters slider-text justify-content-start align-items-center justify-content-center">
-        <div class="col-lg-8 ftco-animate">
-          <div class="text w-100 text-center mb-md-5 pb-md-5">
-            <h1 class="mb-4">Fast &amp; Easy Way To Rent A Car</h1>
-            <p style="font-size: 18px;">A small river named Duden flows by their place and supplies it with the
-              necessary regelialia. It is a paradisematic country, in which roasted parts</p>
-            <a href="https://vimeo.com/45830194"
-              class="icon-wrap popup-vimeo d-flex align-items-center mt-4 justify-content-center">
-              <div class="icon d-flex align-items-center justify-content-center">
-                <span class="ion-ios-play"></span>
+    <!-- Booking Availability Search Bar -->
+    <section class="search-panel-wrap" id="bookingSearch" aria-label="Search vehicle availability">
+      <div class="container">
+        <div class="search-panel">
+          <div class="search-panel-head">
+            <h2>Check Live Fleet Availability</h2>
+            <span>Instant verification against confirmed reservations</span>
+          </div>
+          <form id="heroSearchForm" novalidate>
+            <div class="search-grid">
+              <div class="field">
+                <label for="hsPickupLocation">Pick-up Location</label>
+                <input type="text" id="hsPickupLocation" class="input" placeholder="City, Airport, or Showroom" value="Main Showroom" required />
               </div>
-              <div class="heading-title ml-5">
-                <span>Easy steps for renting a car</span>
+              <div class="field">
+                <label for="hsDropoffLocation">Drop-off Location</label>
+                <input type="text" id="hsDropoffLocation" class="input" placeholder="Same or custom drop-off" value="Main Showroom" />
               </div>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <section class="ftco-section ftco-no-pt bg-light">
-    <div class="container">
-      <div class="row no-gutters">
-        <div class="col-md-12	featured-top">
-          <div class="row no-gutters">
-            <div class="col-md-4 d-flex align-items-center">
-              <form action="#" class="request-form ftco-animate bg-primary">
-                <h2>Make your trip</h2>
-                <div class="form-group">
-                  <label for="" class="label">Pick-up location</label>
-                  <input type="text" class="form-control" placeholder="City, Airport, Station, etc">
-                </div>
-                <div class="form-group">
-                  <label for="" class="label">Drop-off location</label>
-                  <input type="text" class="form-control" placeholder="City, Airport, Station, etc">
-                </div>
-                <div class="d-flex">
-                  <div class="form-group mr-2">
-                    <label for="" class="label">Pick-up date</label>
-                    <input type="text" class="form-control" id="book_pick_date" placeholder="Date">
-                  </div>
-                  <div class="form-group ml-2">
-                    <label for="" class="label">Drop-off date</label>
-                    <input type="text" class="form-control" id="book_off_date" placeholder="Date">
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label for="" class="label">Pick-up time</label>
-                  <input type="text" class="form-control" id="time_pick" placeholder="Time">
-                </div>
-                <div class="form-group">
-                  <button type="button" class="btn btn-secondary py-3 px-4" onclick="window.location.href='car.html'">
-                    Rent A Car Now
-                  </button>
-
-                </div>
-              </form>
-            </div>
-            <div class="col-md-8 d-flex align-items-center">
-              <div class="services-wrap rounded-right w-100">
-                <h3 class="heading-section mb-4">Better Way to Rent Your Perfect Cars</h3>
-                <div class="row d-flex mb-4">
-                  <div class="col-md-4 d-flex align-self-stretch ftco-animate">
-                    <div class="services w-100 text-center">
-                      <div class="icon d-flex align-items-center justify-content-center"><span
-                          class="flaticon-route"></span></div>
-                      <div class="text w-100">
-                        <h3 class="heading mb-2">Choose Your Pickup Location</h3>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-md-4 d-flex align-self-stretch ftco-animate">
-                    <div class="services w-100 text-center">
-                      <div class="icon d-flex align-items-center justify-content-center"><span
-                          class="flaticon-handshake"></span></div>
-                      <div class="text w-100">
-                        <h3 class="heading mb-2">Select the Best Deal</h3>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-md-4 d-flex align-self-stretch ftco-animate">
-                    <div class="services w-100 text-center">
-                      <div class="icon d-flex align-items-center justify-content-center"><span
-                          class="flaticon-rent"></span></div>
-                      <div class="text w-100">
-                        <h3 class="heading mb-2">Reserve Your Rental Car</h3>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <p><a href="car.html" class="btn btn-primary py-3 px-4">Reserve Your Perfect Car</a></p>
-
+              <div class="field">
+                <label for="hsStartDate">Pick-up Date</label>
+                <input type="date" id="hsStartDate" class="input" required />
               </div>
-            </div>
-          </div>
-        </div>
-      </div>
-  </section>
-
-
-  <div class="carousel-car owl-carousel" id="featuredCars"></div>
-
-
-  <section class="ftco-section ftco-about">
-    <div class="container">
-      <div class="row no-gutters">
-        <div class="col-md-6 p-md-5 img img-2 d-flex justify-content-center align-items-center"
-          style="background-image: url(images/about.jpg);">
-        </div>
-        <div class="col-md-6 wrap-about ftco-animate">
-          <div class="heading-section heading-section-white pl-md-5">
-            <span class="subheading">About us</span>
-            <h2 class="mb-4">Welcome to PRATAPCARRENTAL</h2>
-
-            <p>A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a
-              paradisematic country, in which roasted parts of sentences fly into your mouth.</p>
-            <p>On her way she met a copy. The copy warned the Little Blind Text, that where it came from it would have
-              been rewritten a thousand times and everything that was left from its origin would be the word "and" and
-              the Little Blind Text should turn around and return to its own, safe country. A small river named Duden
-              flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in
-              which roasted parts of sentences fly into your mouth.</p>
-            <p><a href="car.html" class="btn btn-primary py-3 px-4">Search Vehicle</a></p>
-
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="ftco-section">
-    <div class="container">
-      <div class="row justify-content-center mb-5">
-        <div class="col-md-7 text-center heading-section ftco-animate">
-          <span class="subheading">Services</span>
-          <h2 class="mb-3">Our Latest Services</h2>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-md-3">
-          <div class="services services-2 w-100 text-center">
-            <div class="icon d-flex align-items-center justify-content-center"><span
-                class="flaticon-wedding-car"></span></div>
-            <div class="text w-100">
-              <h3 class="heading mb-2">Wedding Ceremony</h3>
-              <p>A small river named Duden flows by their place and supplies it with the necessary regelialia.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="services services-2 w-100 text-center">
-            <div class="icon d-flex align-items-center justify-content-center"><span
-                class="flaticon-transportation"></span></div>
-            <div class="text w-100">
-              <h3 class="heading mb-2">City Transfer</h3>
-              <p>A small river named Duden flows by their place and supplies it with the necessary regelialia.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="services services-2 w-100 text-center">
-            <div class="icon d-flex align-items-center justify-content-center"><span class="flaticon-car"></span></div>
-            <div class="text w-100">
-              <h3 class="heading mb-2">Airport Transfer</h3>
-              <p>A small river named Duden flows by their place and supplies it with the necessary regelialia.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="services services-2 w-100 text-center">
-            <div class="icon d-flex align-items-center justify-content-center"><span
-                class="flaticon-transportation"></span></div>
-            <div class="text w-100">
-              <h3 class="heading mb-2">Whole City Tour</h3>
-              <p>A small river named Duden flows by their place and supplies it with the necessary regelialia.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- <section class="ftco-section ftco-intro" style="background-image: url(images/bg_3.jpg);">
-			<div class="overlay"></div>
-			<div class="container">
-				<div class="row justify-content-end">
-					<div class="col-md-6 heading-section heading-section-white ftco-animate">
-            <h2 class="mb-3">Do You Want To Earn With Us? So Don't Be Late.</h2>
-            <a href="#" class="btn btn-primary btn-lg">Become A Driver</a>
-          </div>
-				</div>
-			</div>
-		</section> -->
-
-
-  <section class="ftco-section testimony-section bg-light">
-    <div class="container">
-      <div class="row justify-content-center mb-5">
-        <div class="col-md-7 text-center heading-section ftco-animate">
-          <span class="subheading">Testimonial</span>
-          <h2 class="mb-3">Happy Clients</h2>
-        </div>
-      </div>
-      <div class="row ftco-animate">
-        <div class="col-md-12">
-          <div class="carousel-testimony owl-carousel ftco-owl">
-            <div class="item">
-              <div class="testimony-wrap rounded text-center py-4 pb-5">
-                <div class="user-img mb-2" style="background-image: url(images/person_1.jpg)">
-                </div>
-                <div class="text pt-4">
-                  <p class="mb-4">Far far away, behind the word mountains, far from the countries Vokalia and
-                    Consonantia, there live the blind texts.</p>
-                  <p class="name">Roger Scott</p>
-                  <span class="position">Marketing Manager</span>
-                </div>
+              <div class="field">
+                <label for="hsPickupTime">Pick-up Time</label>
+                <select id="hsPickupTime" class="select">
+                  <option value="08:00">08:00 AM</option>
+                  <option value="10:00" selected>10:00 AM</option>
+                  <option value="12:00">12:00 PM</option>
+                  <option value="14:00">02:00 PM</option>
+                  <option value="16:00">04:00 PM</option>
+                  <option value="18:00">06:00 PM</option>
+                </select>
               </div>
-            </div>
-            <div class="item">
-              <div class="testimony-wrap rounded text-center py-4 pb-5">
-                <div class="user-img mb-2" style="background-image: url(images/person_2.jpg)">
-                </div>
-                <div class="text pt-4">
-                  <p class="mb-4">Far far away, behind the word mountains, far from the countries Vokalia and
-                    Consonantia, there live the blind texts.</p>
-                  <p class="name">Roger Scott</p>
-                  <span class="position">Interface Designer</span>
-                </div>
+              <div class="field">
+                <label for="hsEndDate">Return Date</label>
+                <input type="date" id="hsEndDate" class="input" required />
               </div>
-            </div>
-            <div class="item">
-              <div class="testimony-wrap rounded text-center py-4 pb-5">
-                <div class="user-img mb-2" style="background-image: url(images/person_3.jpg)">
-                </div>
-                <div class="text pt-4">
-                  <p class="mb-4">Far far away, behind the word mountains, far from the countries Vokalia and
-                    Consonantia, there live the blind texts.</p>
-                  <p class="name">Roger Scott</p>
-                  <span class="position">UI Designer</span>
-                </div>
+              <div class="field">
+                <label for="hsReturnTime">Return Time</label>
+                <select id="hsReturnTime" class="select">
+                  <option value="08:00">08:00 AM</option>
+                  <option value="10:00" selected>10:00 AM</option>
+                  <option value="12:00">12:00 PM</option>
+                  <option value="14:00">02:00 PM</option>
+                  <option value="16:00">04:00 PM</option>
+                  <option value="18:00">06:00 PM</option>
+                </select>
               </div>
+              <button type="submit" class="btn btn-primary btn-lg">Search Availability</button>
             </div>
-            <div class="item">
-              <div class="testimony-wrap rounded text-center py-4 pb-5">
-                <div class="user-img mb-2" style="background-image: url(images/person_1.jpg)">
-                </div>
-                <div class="text pt-4">
-                  <p class="mb-4">Far far away, behind the word mountains, far from the countries Vokalia and
-                    Consonantia, there live the blind texts.</p>
-                  <p class="name">Roger Scott</p>
-                  <span class="position">Web Developer</span>
-                </div>
-              </div>
-            </div>
-            <div class="item">
-              <div class="testimony-wrap rounded text-center py-4 pb-5">
-                <div class="user-img mb-2" style="background-image: url(images/person_1.jpg)">
-                </div>
-                <div class="text pt-4">
-                  <p class="mb-4">Far far away, behind the word mountains, far from the countries Vokalia and
-                    Consonantia, there live the blind texts.</p>
-                  <p class="name">Roger Scott</p>
-                  <span class="position">System Analyst</span>
-                </div>
-              </div>
-            </div>
+            <div id="heroSearchStatus"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Fleet Stats Strip -->
+    <section class="stats-strip" style="margin-top:44px;" aria-label="Live fleet metrics">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-value" id="statTotalCars">—</div>
+            <div class="stat-label">Fleet Vehicles</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="statAvailableCars">—</div>
+            <div class="stat-label">Ready for Rental</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="statTotalBookings">—</div>
+            <div class="stat-label">Recorded Reservations</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="statTotalUsers">—</div>
+            <div class="stat-label">Registered Members</div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
+    <!-- Featured Vehicles -->
+    <section class="section" id="featured-fleet">
+      <div class="container">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap; margin-bottom:36px;">
+          <div class="section-header" style="margin-bottom:0;">
+            <span class="eyebrow">Our Fleet</span>
+            <h2>Featured Vehicles</h2>
+            <p id="featuredFleetSubtitle">Hand-picked luxury sedans, sports coupes, and SUVs maintained to showroom standards.</p>
+          </div>
+          <a href="/car.html" id="viewFullFleetLink" class="btn btn-outline">View All Vehicles &rarr;</a>
+        </div>
 
+        <div class="fleet-grid" id="featuredFleetGrid"></div>
+      </div>
+    </section>
 
-  <section class="ftco-counter ftco-section img bg-light" id="section-counter">
-    <div class="overlay"></div>
-    <div class="container">
-      <div class="row">
-        <div class="col-md-6 col-lg-3 justify-content-center counter-wrap ftco-animate">
-          <div class="block-18">
-            <div class="text text-border d-flex align-items-center">
-              <strong class="number" data-number="60">0</strong>
-              <span>Year <br>Experienced</span>
-            </div>
-          </div>
+    <!-- Why Choose Us -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="eyebrow">Why Pratap Car Rental</span>
+          <h2>Built for Comfort, Reliability, and Clarity</h2>
+          <p>Every reservation is backed by real vehicle inspection standards, upfront daily pricing, and attentive support.</p>
         </div>
-        <div class="col-md-6 col-lg-3 justify-content-center counter-wrap ftco-animate">
-          <div class="block-18">
-            <div class="text text-border d-flex align-items-center">
-              <strong class="number" data-number="1090">0</strong>
-              <span>Total <br>Cars</span>
+
+        <div class="grid-3">
+          <div class="info-card">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             </div>
+            <h3>Well-Maintained Vehicles</h3>
+            <p>Each vehicle undergoes multi-point mechanical, tire, and cabin hygiene checks prior to every dispatch.</p>
           </div>
-        </div>
-        <div class="col-md-6 col-lg-3 justify-content-center counter-wrap ftco-animate">
-          <div class="block-18">
-            <div class="text text-border d-flex align-items-center">
-              <strong class="number" data-number="2590">0</strong>
-              <span>Happy <br>Customers</span>
+
+          <div class="info-card">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
             </div>
+            <h3>Transparent Pricing</h3>
+            <p>Daily rates are clearly displayed upfront with instant trip cost calculation and zero hidden charges.</p>
           </div>
-        </div>
-        <div class="col-md-6 col-lg-3 justify-content-center counter-wrap ftco-animate">
-          <div class="block-18">
-            <div class="text d-flex align-items-center">
-              <strong class="number" data-number="67">0</strong>
-              <span>Total <br>Branches</span>
+
+          <div class="info-card">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             </div>
+            <h3>Real-Time Date Validation</h3>
+            <p>Live overlap checks against confirmed reservations ensure your chosen vehicle is ready for your dates.</p>
+          </div>
+
+          <div class="info-card">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <h3>Dedicated Support</h3>
+            <p>Responsive team assistance for pickup scheduling, route adjustments, and roadside support throughout your rental.</p>
+          </div>
+
+          <div class="info-card">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h3>Flexible Rental Options</h3>
+            <p>Book for single-day business travel, weekend getaways, or discounted weekly and monthly leasing plans.</p>
+          </div>
+
+          <div class="info-card">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <h3>Pay on Confirmation</h3>
+            <p>Submit your reservation online in seconds with a unique booking reference and pay only upon confirmation.</p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <footer class="ftco-footer ftco-bg-dark ftco-section">
-    <div class="container">
-      <div class="row mb-5">
-        <div class="col-md">
-          <div class="ftco-footer-widget mb-4">
-            <h2 class="ftco-heading-2"><a href="#" class="logo"><span style="color: #ff6600;">PRATAP</span><span
-                  style="color: white;">CAR</span><span style="color: #ff6600;">RENTAL</span></a></h2>
-            <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the
-              blind texts.</p>
-            <ul class="ftco-footer-social list-unstyled float-md-left float-lft mt-5">
-              <li class="ftco-animate"><a href="#"><span class="icon-twitter"></span></a></li>
-              <li class="ftco-animate"><a href="#"><span class="icon-facebook"></span></a></li>
-              <li class="ftco-animate"><a href="#"><span class="icon-instagram"></span></a></li>
-            </ul>
-          </div>
+    <!-- How It Works -->
+    <section class="section section-navy">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="eyebrow">Simple Process</span>
+          <h2>How It Works</h2>
+          <p>Reserve your preferred car in three clear steps from selection to handover.</p>
         </div>
-        <div class="col-md">
-          <div class="ftco-footer-widget mb-4 ml-md-5">
-            <h2 class="ftco-heading-2">Information</h2>
-            <ul class="list-unstyled">
-              <li><a href="#" class="py-2 d-block">About</a></li>
-              <li><a href="#" class="py-2 d-block">Services</a></li>
-              <li><a href="#" class="py-2 d-block">Term and Conditions</a></li>
-              <li><a href="#" class="py-2 d-block">Best Price Guarantee</a></li>
-              <li><a href="#" class="py-2 d-block">Privacy &amp; Cookies Policy</a></li>
-            </ul>
+
+        <div class="grid-3">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3>Choose Your Vehicle</h3>
+            <p>Filter our fleet by category, seating capacity, transmission, fuel type, or live date availability.</p>
           </div>
-        </div>
-        <div class="col-md">
-          <div class="ftco-footer-widget mb-4">
-            <h2 class="ftco-heading-2">Customer Support</h2>
-            <ul class="list-unstyled">
-              <li><a href="#" class="py-2 d-block">FAQ</a></li>
-              <li><a href="#" class="py-2 d-block">Payment Option</a></li>
-              <li><a href="#" class="py-2 d-block">Booking Tips</a></li>
-              <li><a href="#" class="py-2 d-block">How it works</a></li>
-              <li><a href="#" class="py-2 d-block">Contact Us</a></li>
-            </ul>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3>Complete Your Booking</h3>
+            <p>Select your pick-up and return schedule, review the calculated total, and receive an instant booking reference.</p>
           </div>
-        </div>
-        <div class="col-md">
-          <div class="ftco-footer-widget mb-4">
-            <h2 class="ftco-heading-2">Have a Questions?</h2>
-            <div class="block-23 mb-3">
-              <ul>
-                <li><span class="icon icon-map-marker"></span><span class="text">203 Fake St. Mountain View, San
-                    Francisco, California, USA</span></li>
-                <li><a href="#"><span class="icon icon-phone"></span><span class="text">+2 392 3929 210</span></a></li>
-                <li><a href="#"><span class="icon icon-envelope"></span><span
-                      class="text">info@yourdomain.com</span></a></li>
-              </ul>
-            </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3>Enjoy Your Journey</h3>
+            <p>Pick up your clean, inspected vehicle on schedule and drive with complete confidence.</p>
           </div>
         </div>
       </div>
-      <div class="row">
-        <div class="col-md-12 text-center">
+    </section>
 
-          <p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-            Copyright &copy;
-            <script>document.write(new Date().getFullYear());</script> All rights reserved
-            <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-          </p>
+    <!-- Bottom CTA Banner -->
+    <section class="section-sm section-white">
+      <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap;">
+        <div>
+          <span class="eyebrow">Ready to Drive</span>
+          <h2 style="font-size:clamp(24px, 3vw, 32px); color:var(--navy);">Looking for Corporate, Wedding, or Long-Term Rentals?</h2>
+          <p style="margin:6px 0 0; color:var(--text-secondary);">Compare transparent daily, weekly, and monthly rates across our entire lineup.</p>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="/pricing.html" class="btn btn-outline btn-lg">View Rate Card</a>
+          <a href="/contact.html" class="btn btn-primary btn-lg">Contact Our Team</a>
         </div>
       </div>
-    </div>
-  </footer>
+    </section>
+  </main>
 
+  <footer id="siteFooter"></footer>
 
-
-  <!-- loader -->
-  <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px">
-      <circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee" />
-      <circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10"
-        stroke="#F96D00" />
-    </svg></div>
-
-
-  <script src="js/jquery.min.js"></script>
-  <script src="js/jquery-migrate-3.0.1.min.js"></script>
-  <script src="js/popper.min.js"></script>
-  <script src="js/bootstrap.min.js"></script>
-  <script src="js/jquery.easing.1.3.js"></script>
-  <script src="js/jquery.waypoints.min.js"></script>
-  <script src="js/jquery.stellar.min.js"></script>
-  <script src="js/owl.carousel.min.js"></script>
-  <script src="js/jquery.magnific-popup.min.js"></script>
-  <script src="js/aos.js"></script>
-  <script src="js/jquery.animateNumber.min.js"></script>
-  <script src="js/bootstrap-datepicker.js"></script>
-  <script src="js/jquery.timepicker.min.js"></script>
-  <script src="js/scrollax.min.js"></script>
-  <script
-    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
-  <script src="js/google-map.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/auth.js"></script>
-
-  <script>
-    // ✅ Helper: safely build full image URL
-    function getImageUrl(path) {
-      if (!path) return "images/no-image.png";
-      return path.startsWith("http")
-        ? path
-        : `/${path.replace(/^\/+/, "")}`;
-    }
-
-    // ✅ Booking Flow (same as car.html)
-    async function bookCar(carId, carName) {
-      const name = prompt(`Booking ${carName}\nEnter your name:`);
-      const email = prompt("Enter your email:");
-      const phone = prompt("Enter your phone number:");
-      const startDate = prompt("Enter start date (YYYY-MM-DD):");
-      const endDate = prompt("Enter end date (YYYY-MM-DD):");
-
-      if (!name || !email || !phone || !startDate || !endDate) {
-        alert("⚠️ All fields are required!");
-        return;
-      }
-
-      try {
-        const res = await fetch("/api/bookings", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ carId, name, email, phone, startDate, endDate }),
-        });
-
-        const data = await res.json();
-        if (res.ok) {
-          alert(`✅ Booking confirmed for ${carName}`);
-        } else {
-          alert(`❌ Booking failed: ${data.msg || "Try again later"}`);
-        }
-      } catch (err) {
-        console.error("Booking error:", err);
-        alert("⚠️ Network or server error.");
-      }
-    }
-
-    // ✅ Load cars dynamically
-    document.addEventListener("DOMContentLoaded", async () => {
-      const container = document.getElementById("featuredCars");
-
-      try {
-        const res = await fetch("/api/cars");
-        const cars = await res.json();
-
-        if (!Array.isArray(cars) || cars.length === 0) {
-          container.innerHTML = "<p class='text-center'>No cars available yet.</p>";
-          return;
-        }
-
-        // Inject cars into carousel
-        container.innerHTML = cars.map(car => `
-      <div class="item">
-        <div class="car-wrap rounded ftco-animate">
-          <div class="img-wrapper">
-  <img src="${getImageUrl(car.image)}" alt="${car.name}" class="car-image">
-</div>
-
-          <div class="text text-center p-3">
-            <h2 class="mb-0">
-              <a href="car-single.html?id=${car._id}" style="color:#333;">
-                ${car.name}
-              </a>
-            </h2>
-            <div class="d-flex mb-3 justify-content-between">
-              <span class="cat">${car.brand}</span>
-              <p class="price ml-auto text-success">₹${car.pricePerDay} <span>/day</span></p>
-            </div>
-            <p class="d-flex mb-0 justify-content-center">
-              <button class="btn btn-primary py-2 px-3" onclick="bookCar('${car._id}','${car.name}')">Book now</button>
-              <a href="car-single.html?id=${car._id}" class="btn btn-secondary py-2 px-3 ml-2">Details</a>
-            </p>
-          </div>
-        </div>
-      </div>
-    `).join("");
-
-        // ✅ Reinitialize Owl Carousel after dynamic insertion
-        $(".carousel-car").owlCarousel({
-          center: true,
-          items: 3,
-          loop: true,
-          margin: 30,
-          autoplay: true,
-          autoplayTimeout: 5000,
-          nav: true,
-          dots: true,
-          responsive: {
-            0: { items: 1 },
-            768: { items: 2 },
-            1200: { items: 3 }
-          }
-        });
-      } catch (error) {
-        console.error("Error loading cars:", error);
-        container.innerHTML = "<p class='text-center text-danger'>Failed to load cars.</p>";
-      }
-    });
-  </script>
-
-  <script>
-    // ✅ Manage Auth Display
-    function updateNavbar() {
-      const token = localStorage.getItem("token");
-      const authLinks = document.querySelectorAll(".auth-link");
-      const logoutLink = document.querySelector(".logout-link");
-
-      if (token) {
-        authLinks.forEach(link => link.classList.add("d-none"));
-        logoutLink.classList.remove("d-none");
-      } else {
-        authLinks.forEach(link => link.classList.remove("d-none"));
-        logoutLink.classList.add("d-none");
-      }
-    }
-
-    // ✅ Logout Handler
-    document.getElementById("logoutBtn")?.addEventListener("click", () => {
-      localStorage.removeItem("token");
-      alert("You have been logged out!");
-      window.location.href = "index.html";
-    });
-
-    updateNavbar();
-  </script>
-  <script>
-    document.addEventListener("DOMContentLoaded", async () => {
-      try {
-        // ✅ Fetch total cars
-        const carsRes = await fetch("/api/cars");
-        const cars = await carRes.json();
-        const totalCars = cars.length;
-
-        // ✅ Fetch total bookings
-        const bookingsRes = await fetch("/api/bookings");
-        const bookings = await bookingRes.json();
-        const totalBookings = bookings.length;
-
-        // ✅ Fetch branches count (agar hai)
-        // const branchRes = await fetch("/api/branches");
-        // const branches = await branchRes.json();
-        const totalBranches = 12; // <- manually set for now
-
-        // ✅ Calculate years experienced dynamically (optional)
-        const startYear = 2015; // your company start year
-        const currentYear = new Date().getFullYear();
-        const yearsExperienced = currentYear - startYear;
-
-        // ✅ Update DOM values
-        document.querySelectorAll(".number").forEach(el => {
-          const label = el.nextElementSibling.innerText.toLowerCase();
-
-          if (label.includes("year")) el.setAttribute("data-number", yearsExperienced);
-          else if (label.includes("car")) el.setAttribute("data-number", totalCars);
-          else if (label.includes("customer")) el.setAttribute("data-number", totalBookings);
-          else if (label.includes("branch")) el.setAttribute("data-number", totalBranches);
-        });
-
-        // ✅ Animate numbers (simple smooth counter)
-        animateCounters();
-
-      } catch (err) {
-        console.error("Error fetching counts:", err);
-      }
-    });
-
-    function animateCounters() {
-      const counters = document.querySelectorAll(".number");
-
-      counters.forEach(counter => {
-        const target = +counter.getAttribute("data-number");
-        let count = 0;
-        const step = Math.ceil(target / 100);
-
-        const updateCount = () => {
-          count += step;
-          if (count < target) {
-            counter.innerText = count;
-            setTimeout(updateCount, 30);
-          } else {
-            counter.innerText = target;
-          }
-        };
-
-        updateCount();
-      });
-    }
-  </script>
-
+  <script src="/js/site.js"></script>
+  <script src="/js/home.js"></script>
 </body>
-
 </html>

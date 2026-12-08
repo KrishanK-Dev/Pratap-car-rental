@@ -2,91 +2,140 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Manage Cars | Admin</title>
-  <link rel="stylesheet" href="css/admin-pro.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fleet Vehicles | Pratap Car Rental Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/admin/css/admin-theme.css" />
 </head>
-
 <body>
+  <div class="admin-viewport" id="adminViewport">
+    <header id="adminTopnav"></header>
 
-  <!-- SIDEBAR -->
-  <div class="sidebar">
-    <a href="index.html">Dashboard</a>
-    <a class="active" href="cars.html">Cars</a>
-    <a href="bookings.html">Bookings</a>
-    <a href="users.html">Users</a>
-    <!-- <a href="settings.html">Settings</a> -->
-  </div>
+    <div class="admin-body">
+      <aside id="adminSidebar"></aside>
 
-  <!-- PAGE CONTENT -->
-  <div class="content">
-    
-    <div class="navbar">
-      <h1>Manage Cars</h1>
-      <button class="btn btn-red" onclick="logout()">Logout</button>
-    </div>
-
-    <h2 class="page-title">Add New Car</h2>
-
-    <!-- Add Car Form -->
-    <div class="table-box" style="margin-bottom: 25px;">
-      <form id="addCarForm" enctype="multipart/form-data" onsubmit="return false;">
-        <div style="display: grid; grid-template-columns: repeat(2,1fr); gap: 20px;">
-
-          <input class="search-box" id="name" placeholder="Car Name" />
-          <input class="search-box" id="brand" placeholder="Brand" />
-          <input class="search-box" id="seats" type="number" placeholder="Seats" />
-          <input class="search-box" id="price" type="number" placeholder="Price per day" />
-
+      <main class="admin-workspace">
+        <div class="workspace-header">
           <div>
-            <label style="font-size:14px; color:#9ca3af;">Car Image</label>
-            <input type="file" id="image" accept="image/*" style="margin-top:6px;" />
-            <img id="preview" style="margin-top:15px; width:160px; border-radius:6px; display:none;">
+            <h1>Fleet Management</h1>
+            <p class="workspace-sub">Add new vehicles, edit specifications &amp; daily rates, toggle availability, and manage photos.</p>
           </div>
-
         </div>
 
-        <button class="btn btn-blue" id="addCarBtn" style="margin-top:15px;">
-          Add Car
-        </button>
-      </form>
+        <section class="glass-card" id="add-vehicle">
+          <div class="card-head">
+            <h2 class="card-title">Add New Vehicle</h2>
+          </div>
+          <div id="addCarStatus"></div>
+          <form id="addCarForm" enctype="multipart/form-data" novalidate>
+            <div class="form-grid" style="margin-bottom:14px;">
+              <div class="field">
+                <label for="name">Model Name</label>
+                <input id="name" class="input" placeholder="e.g. BMW 5 Series" required />
+              </div>
+              <div class="field">
+                <label for="brand">Brand</label>
+                <input id="brand" class="input" placeholder="e.g. BMW" required />
+              </div>
+              <div class="field">
+                <label for="category">Category</label>
+                <select id="category" class="select">
+                  <option value="Luxury">Luxury</option>
+                  <option value="Sedan">Sedan</option>
+                  <option value="SUV">SUV</option>
+                  <option value="Sports">Sports</option>
+                  <option value="Convertible">Convertible</option>
+                  <option value="Compact">Compact</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="transmission">Transmission</label>
+                <select id="transmission" class="select">
+                  <option value="Automatic">Automatic</option>
+                  <option value="Manual">Manual</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fuelType">Fuel Type</label>
+                <select id="fuelType" class="select">
+                  <option value="Petrol">Petrol</option>
+                  <option value="Diesel">Diesel</option>
+                  <option value="Electric">Electric</option>
+                  <option value="Hybrid">Hybrid</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="seats">Seats</label>
+                <input id="seats" type="number" min="1" max="20" class="input" placeholder="5" required />
+              </div>
+              <div class="field">
+                <label for="luggage">Luggage Bags</label>
+                <input id="luggage" type="number" min="0" max="10" class="input" value="2" />
+              </div>
+              <div class="field">
+                <label for="price">Daily Rate (₹)</label>
+                <input id="price" type="number" min="0" class="input" placeholder="2500" required />
+              </div>
+              <div class="field">
+                <label for="image">Vehicle Photo</label>
+                <input id="image" type="file" accept="image/*" class="input" required />
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom:14px;">
+              <label for="description">Description / Highlights</label>
+              <textarea id="description" class="textarea" placeholder="Key comfort features, cabin details, and recommended trip types..."></textarea>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px;">
+              <label style="display:inline-flex; align-items:center; gap:8px; font-size:13.5px; color:var(--text-muted);">
+                <input type="checkbox" id="isAvailable" checked />
+                <span>Available for immediate booking</span>
+              </label>
+              <button type="submit" class="btn btn-neon" id="addCarBtn">Add Vehicle</button>
+            </div>
+
+            <img id="preview" alt="Vehicle image preview" style="margin-top:14px; width:180px; border-radius:10px; display:none;" />
+          </form>
+        </section>
+
+        <section class="glass-card">
+          <div class="card-head">
+            <h2 class="card-title">Registered Fleet Inventory</h2>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <input type="search" id="searchCars" class="input" placeholder="Search model or brand..." style="width:220px;" />
+              <select id="filterCarAvail" class="select" style="width:auto;">
+                <option value="all">All Statuses</option>
+                <option value="available">Available</option>
+                <option value="unavailable">Unavailable</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Photo</th>
+                  <th>Vehicle</th>
+                  <th>Seats</th>
+                  <th>Specs</th>
+                  <th>Daily Rate</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="carTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
     </div>
-
-    <h2 class="page-title">All Cars</h2>
-
-    <input class="search-box" id="searchCars" placeholder="Search cars..." style="margin-bottom:15px;" />
-
-    <div class="table-box">
-      <table>
-        <thead>
-          <tr>
-            <th>Image</th>
-            <th>Name</th>
-            <th>Brand</th>
-            <th>Seats</th>
-            <th>Price/Day</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody id="carTableBody"></tbody>
-      </table>
-    </div>
-
   </div>
 
-  <script src="js/admin-api.js"></script>
-  <script src="js/cars.js"></script>
-  <script>
-    // ✅ Image Preview
-    const imgInput = document.getElementById("image");
-    const preview = document.getElementById("preview");
-
-    imgInput.addEventListener("change", () => {
-      if (imgInput.files && imgInput.files[0]) {
-        preview.src = URL.createObjectURL(imgInput.files[0]);
-        preview.style.display = "block";
-      }
-    });
-  </script>
-
+  <script src="/admin/js/admin-core.js"></script>
+  <script src="/admin/js/cars.js"></script>
 </body>
 </html>
